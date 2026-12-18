@@ -912,6 +912,7 @@ body.mmo .util{position:fixed;top:0;left:0;right:0;z-index:81}body.mmo .hdr{top:
 .util{padding-top:4px!important;padding-bottom:4px!important;font-size:11.5px!important;line-height:1.2}.util .lang button{padding:0 3px}
 #jobs .rv>p{margin-left:0!important;padding-left:0!important;justify-self:start}
 .legal .lgl a:hover{color:var(--orange)}
+@media (min-width:721px){.util .lang{display:flex;align-items:center;gap:4px}.util .lang span{display:none}.util .lang button{font-size:13px!important;font-weight:800;color:#fff!important;padding:3px 10px!important;line-height:1.1;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);letter-spacing:.06em}.util .lang button.on{background:var(--orange);box-shadow:none}.util .lang button:not(.on):hover{box-shadow:inset 0 0 0 1.5px #fff}}
 </style>
 </head>
 <body>
@@ -1733,7 +1734,7 @@ addEventListener('hashchange',route);
 
 function renderAll(){renderProg();renderAud();renderCal();renderPk();renderProds();renderGal();renderJobs();renderFaq();renderPages();if(typeof CUR!=='undefined'&&CUR)document.title=CUR==='home'?T(...TITLES.home):T(...TITLES[CUR])+' · Active Rescue';observe()}
 
-let saved='el';try{saved=localStorage.getItem('ar-lang3')||'el'}catch(e){}
+let saved='el';
 setLang(saved);CUR=null;route();
 function start(){document.body.classList.add('loaded')}
 let seen=false;try{seen=sessionStorage.getItem('ar-intro2')}catch(e){}
