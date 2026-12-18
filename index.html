@@ -902,6 +902,22 @@ body{touch-action:pan-x pan-y;overscroll-behavior-x:none}
 .prod{min-width:0;max-width:100%}
 .prod .im{position:relative;width:auto;height:0;padding-bottom:100%;aspect-ratio:auto!important}
 .prod .im img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:100%;object-fit:cover}
+/* mobile menu always fits ONE screen (no scroll) */
+.mm{height:100vh;height:100dvh;bottom:auto;gap:clamp(10px,2.2dvh,30px)!important}
+.mm nav a{font-size:clamp(16px,min(6.4vw,3.7dvh),40px)!important;padding:clamp(5px,1.15dvh,11px) 0!important}
+.mm .c{font-size:clamp(13px,1.9dvh,16px)!important;gap:clamp(3px,.7dvh,6px)!important}
+.mm .c .btn{padding-top:clamp(9px,1.5dvh,16px);padding-bottom:clamp(9px,1.5dvh,16px)}
+html:has(body.mmo),body.mmo{overflow:hidden!important;overscroll-behavior:none}
+.mm{overscroll-behavior:contain;padding-bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px))!important}
+.mm nav{margin-top:clamp(14px,2.6dvh,34px)}
+
+/* menu locked to the screen: header + list + footer, list rows share the free height */
+.mm{display:flex!important;flex-direction:column;padding-top:calc(var(--uh,24px) + var(--hh,72px) + clamp(12px,2.4dvh,28px))!important;padding-left:var(--g);padding-right:var(--g)}
+.mm nav{flex:1 1 auto;min-height:0;margin-top:0!important;display:grid!important;grid-template-rows:repeat(9,minmax(0,1fr));align-content:stretch}
+.mm nav a{padding:0!important;min-height:0;font-size:clamp(15px,min(6vw,3.3dvh),34px)!important;line-height:1.1}
+.mm .c{flex:none;margin-top:clamp(12px,2.4dvh,28px)!important}
+.mm::before{display:none!important}
+.mm nav a{font-size:clamp(15px,min(6vw,3.1dvh),34px)!important}
 
 .lgph{position:relative;margin:0;height:clamp(380px,52vw,780px);overflow:hidden}.lgph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}.lgph figcaption{position:absolute;left:var(--g);bottom:24px;background:var(--orange);color:#fff;font-weight:700;letter-spacing:.12em;font-size:14px;padding:8px 14px}
 .ft{position:relative;overflow:hidden!important;background-image:none!important}.ft .pedge{z-index:3}.ft .giant{overflow:visible;position:relative;z-index:0}.ft .giant .cg{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1px;vector-effect:non-scaling-stroke}.ft .cta,.ft .cols,.ft .legal{position:relative;z-index:1}
@@ -1687,7 +1703,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 function observe(){$$('.rv:not(.in),.edge:not(.in),.ardiv:not(.in)').forEach(el=>io.observe(el))}
 function counters(root){root.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString('el-GR')+(k===1&&to>999?'+':suf);if(k<1)requestAnimationFrame(f)})(t0)})}
 
-let uhW=0;const setUH=()=>document.documentElement.style.setProperty('--uh',document.querySelector('.util').offsetHeight+'px');setUH();addEventListener('resize',setUH);
+let uhW=0;const setUH=()=>{const R=document.documentElement.style;R.setProperty('--uh',document.querySelector('.util').offsetHeight+'px');const h=document.querySelector('.hdr');if(h)R.setProperty('--hh',h.offsetHeight+'px')};setUH();addEventListener('resize',setUH);
 $('#burger').onclick=()=>{setUH();const on=$('#mm').classList.toggle('on');document.body.classList.toggle('mmo',on);$$('#mm nav a').forEach((a,i)=>a.style.transitionDelay=(on?i*40:0)+'ms')};
 $$('#mm nav a').forEach(a=>a.addEventListener('click',()=>{$('#mm').classList.remove('on');document.body.classList.remove('mmo')}));
 
