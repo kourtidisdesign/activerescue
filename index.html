@@ -918,6 +918,17 @@ html:has(body.mmo),body.mmo{overflow:hidden!important;overscroll-behavior:none}
 .mm .c{flex:none;margin-top:clamp(12px,2.4dvh,28px)!important}
 .mm::before{display:none!important}
 .mm nav a{font-size:clamp(15px,min(6vw,3.1dvh),34px)!important}
+.mm nav,.mm nav a{border:0!important}
+/* menu background mark: static, no motion (Aggelos) */
+.mm .mmk,.mm.on .mmk{transition:none!important;transform:translate(30%,20%) rotate(-6deg)!important;animation:none!important}
+/* header icons orange when active */
+body.mmo .burger i,body.mmo .burger i::after{background:var(--orange)!important}
+body:has(#drawer.on) #cartBtn svg{stroke:var(--orange)!important}
+body:has(#drawer.on) #cartBtn{color:var(--orange)}
+/* active language = orange (util bar, desktop boxes, mobile menu) */
+.util .lang button.on{color:var(--orange)!important}
+@media (min-width:721px){.util .lang button.on{background:var(--orange)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px var(--orange)!important}}
+.mm .mlang.on{background:var(--orange)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px var(--orange)!important}
 
 .lgph{position:relative;margin:0;height:clamp(380px,52vw,780px);overflow:hidden}.lgph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}.lgph figcaption{position:absolute;left:var(--g);bottom:24px;background:var(--orange);color:#fff;font-weight:700;letter-spacing:.12em;font-size:14px;padding:8px 14px}
 .ft{position:relative;overflow:hidden!important;background-image:none!important}.ft .pedge{z-index:3}.ft .giant{overflow:visible;position:relative;z-index:0}.ft .giant .cg{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1px;vector-effect:non-scaling-stroke}.ft .cta,.ft .cols,.ft .legal{position:relative;z-index:1}
