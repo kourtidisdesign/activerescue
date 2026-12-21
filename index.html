@@ -930,6 +930,18 @@ body:has(#drawer.on) #cartBtn{color:var(--orange)}
 @media (min-width:721px){.util .lang button.on{background:var(--orange)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px var(--orange)!important}}
 .mm .mlang.on{background:var(--orange)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px var(--orange)!important}
 
+/* cart drawer */
+.cli{grid-template-columns:84px 1fr auto!important;align-items:start!important;padding:16px 0!important}
+.cli img{width:84px!important;height:84px!important;background:#EDEEF2}
+.cli h5{font-size:15px;line-height:1.25}.cli>b{font-size:16px;padding-top:2px}
+.cq{display:flex;align-items:center;gap:0;margin-top:10px;flex-wrap:wrap}
+.cq button{width:32px;height:32px;font-size:18px;font-weight:800;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.cq b{min-width:34px;text-align:center;font-size:15px}
+.cq .crm{width:auto;height:auto;box-shadow:none;font-size:12px;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px;margin-left:14px}
+.cq button:not(.crm):hover{background:var(--orange);color:#fff;box-shadow:inset 0 0 0 1.5px var(--orange)}
+.csum{padding:16px 0 4px;border-bottom:1px solid var(--line)}.csum div{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}.csum p{font-size:12px;color:var(--orange);font-weight:700;padding:4px 0 8px}
+.cnote{font-size:12px;color:var(--mute);text-align:center;margin-top:12px}
+
 .lgph{position:relative;margin:0;height:clamp(380px,52vw,780px);overflow:hidden}.lgph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}.lgph figcaption{position:absolute;left:var(--g);bottom:24px;background:var(--orange);color:#fff;font-weight:700;letter-spacing:.12em;font-size:14px;padding:8px 14px}
 .ft{position:relative;overflow:hidden!important;background-image:none!important}.ft .pedge{z-index:3}.ft .giant{overflow:visible;position:relative;z-index:0}.ft .giant .cg{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1px;vector-effect:non-scaling-stroke}.ft .cta,.ft .cols,.ft .legal{position:relative;z-index:1}
 .ft .gv{display:none}@media (max-width:720px){.ft .giant:not(.gv){display:none}.ft .gv{display:block;width:100%;margin:48px 0 56px}}
@@ -1666,11 +1678,12 @@ $$('#filters .chip').forEach(c=>c.onclick=()=>{filt=c.dataset.f;$$('#filters .ch
 $('#nextCard').onclick=()=>book(0);
 
 function renderPk(){if(!$("#pkgs"))return;$('#pkgs').innerHTML=PK.map(k=>`<div class="pkg${k.f?' feat':''}"><span class="n">${k.n}${k.f?' · '+T('ΔΗΜΟΦΙΛΕΣ','POPULAR'):''}</span><h3>${T(...k.t)}</h3><p>${T(...k.p)}</p><ul>${k.li.map(x=>`<li>${T(...x)}</li>`).join('')}</ul><div class="pr">${typeof k.pr==='string'?k.pr+' <small>'+T('/ ομάδα','/ group')+'</small>':'<small style="font-size:20px;font-weight:700;color:inherit">'+T(...k.pr)+'</small>'}</div><a class="btn ${k.f?'on-blue':'blue'}" href="#" onclick="return quote()">${T('Ζήτα προσφορά','Request a quote')}${ARROW}</a></div>`).join('')}
-let sf='all',cart={},allG=false;
+let sf='all',cart={tee:2,hood:1,bottle:1},allG=false;/* sample cart for the demo */
 function renderProds(){$('#prods').innerHTML=PR.slice(0,4).map(prodCard).join('');wireProds($('#prods'))}
 $$('#sfilters .chip').forEach(c=>c.onclick=()=>{sf=c.dataset.s;$$('#sfilters .chip').forEach(x=>x.classList.toggle('on',x===c));renderProds()});
 /* allGear links to #/shop */
 function updCart(){const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cartN').textContent=n;$('#cartN').classList.toggle('on',n>0)}
+updCart();
 function renderGal(){if(!$("#strip"))return;$('#strip').innerHTML=GAL.map(g=>`<figure><img class="bw" src="${g[0]}" alt="" loading="lazy"><figcaption>${T(g[1],g[2])}</figcaption></figure>`).join('')}
 function renderJobs(){$('#jobl').innerHTML=JOBS.map(j=>`<div class="job"><h4>${T(...j[0])}</h4><div class="m"><b>${T(...j[1])}</b><small>${T(...j[2])}</small></div><span class="n">${j[3]} ${j[3]>1?T('θέσεις','openings'):T('θέση','opening')}</span><a class="go" href="#/careers" aria-label="${T('Δες τη θέση','See the job')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div>`).join('')}
 function renderFaq(){if(!$("#faq"))return;$('#faq').innerHTML=FAQ.map((q,i)=>`<div class="q${i===0?' open':''}"><button>${T(...q[0])}<i></i></button><div class="a"><div><p>${T(...q[1])}</p></div></div></div>`).join('');$$('.q button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'))}
@@ -1685,9 +1698,14 @@ function quote(){openD(T('Ζήτα προσφορά','Request a quote'),`<div cl
  <div class="two"><div class="f"><label>${T('Άτομα','People')}</label><input type="number" min="1" value="12"></div><div class="f"><label>${T('Περιοχή','Area')}</label><input></div></div><div class="f"><label>${T('Μήνυμα','Message')}</label><textarea rows="4"></textarea></div>
  <button class="btn" type="submit">${T('Αποστολή','Send')}${ARROW}</button></form>`);
  $('#qf').onsubmit=ev=>{ev.preventDefault();$('#db').innerHTML=doneHTML(T('Το αίτημα στάλθηκε','Request sent'),T('Θα επικοινωνήσουμε μαζί σου μέσα σε 24 ώρες.','We will get back to you within 24 hours.'))};return false}
-$('#cartBtn').onclick=()=>{const ids=Object.keys(cart);let tot=0;
- const rows=ids.map(id=>{const p=PR.find(x=>x.id===id);tot+=p.p*cart[id];return `<div class="li"><img src="img/shop/${p.img}.jpg" alt=""><div><h5>${T(...p.t)}</h5><small>${cart[id]} × ${eur(p.p)}</small></div><b>${eur(p.p*cart[id])}</b></div>`}).join('');
- openD(T('Καλάθι','Cart'),ids.length?rows+`<div class="tot"><span>${T('Σύνολο','Total')}</span><span>${eur(tot)}</span></div><button class="btn" style="width:100%;justify-content:center" onclick="cart={};updCart();document.getElementById('db').innerHTML=doneHTML(T('Η παραγγελία καταχωρήθηκε','Order placed'),T('Θα λάβεις email με την επιβεβαίωση.','You will receive a confirmation email.'))">${T('Ολοκλήρωση παραγγελίας','Checkout')}${ARROW}</button>`:`<p style="color:var(--mute);padding:20px 0 26px">${T('Το καλάθι είναι άδειο.','Your cart is empty.')}</p><a class="btn blue" href="#shop" onclick="closeD()">${T('Δες τον εξοπλισμό','See equipment')}${ARROW}</a>`)};
+function cartHTML(){const ids=Object.keys(cart).filter(id=>cart[id]>0);let sub=0;
+ if(!ids.length)return `<p style="color:var(--mute);padding:20px 0 26px">${T('Το καλάθι είναι άδειο.','Your cart is empty.')}</p><a class="btn blue" href="#/shop" onclick="closeD()">${T('Δες τον εξοπλισμό','See equipment')}${ARROW}</a>`;
+ const rows=ids.map(id=>{const p=PR.find(x=>x.id===id);sub+=p.p*cart[id];return `<div class="li cli"><img src="img/shop/${p.img}.jpg" alt=""><div><h5>${T(...p.t)}</h5><small>${eur(p.p)}</small><div class="cq"><button type="button" data-q="${id}" data-d="-1" aria-label="minus">−</button><b>${cart[id]}</b><button type="button" data-q="${id}" data-d="1" aria-label="plus">+</button><button type="button" class="crm" data-q="${id}" data-d="x">${T('Αφαίρεση','Remove')}</button></div></div><b>${eur(p.p*cart[id])}</b></div>`}).join('');
+ const ship=sub>=50?0:4;
+ return rows+`<div class="csum"><div><span>${T('Υποσύνολο','Subtotal')}</span><span>${eur(sub)}</span></div><div><span>${T('Αποστολή','Shipping')}</span><span>${ship?eur(ship):T('Δωρεάν','Free')}</span></div>${ship?`<p>${T('Δωρεάν αποστολή από 50 €','Free shipping from 50 €')}</p>`:''}</div><div class="tot"><span>${T('Σύνολο','Total')}</span><span>${eur(sub+ship)}</span></div><button class="btn" id="coBtn" style="width:100%;justify-content:center">${T('Ολοκλήρωση παραγγελίας','Checkout')}${ARROW}</button><p class="cnote">${T('Πληρωμή με κάρτα, Apple Pay ή αντικαταβολή.','Pay by card, Apple Pay or cash on delivery.')}</p>`}
+function wireCart(){$$('#db [data-q]').forEach(b=>b.onclick=()=>{const id=b.dataset.q;if(b.dataset.d==='x')delete cart[id];else{cart[id]=(cart[id]||0)+(+b.dataset.d);if(cart[id]<=0)delete cart[id]}updCart();$('#db').innerHTML=cartHTML();wireCart()});
+ const co=$('#coBtn');if(co)co.onclick=()=>{cart={};updCart();$('#db').innerHTML=doneHTML(T('Η παραγγελία καταχωρήθηκε','Order placed'),T('Θα λάβεις email με την επιβεβαίωση.','You will receive a confirmation email.'))}}
+$('#cartBtn').onclick=()=>{openD(T('Καλάθι','Cart'),cartHTML());wireCart()};
 let tt;function toast(s){$('#toast').textContent=s;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),1600)}
 
 (()=>{const s=$('#strip');if(!s)return;let d=false,x0,l0;
